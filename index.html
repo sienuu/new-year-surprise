@@ -33,7 +33,8 @@ body {
   transition: opacity 2s ease;
 }
 
-/* HARRY POTTER BACKGROUND STICKERS */
+
+/* HARRY POTTER STICKERS - LEFT AND RIGHT SIDES */
 .hp-stickers {
   position: fixed;
   inset: 0;
@@ -46,7 +47,7 @@ body {
 
 .hp-sticker {
   position: absolute;
-  width: 95px;
+  width: 90px;
   height: auto;
   object-fit: contain;
   opacity: 0.85;
@@ -54,46 +55,81 @@ body {
   animation: hpFloat 5s ease-in-out infinite;
 }
 
+/* LEFT SIDE - 4 CHARACTERS */
 .hp-sticker:nth-child(1) {
-  top: 12%;
+  top: 8%;
   left: 2%;
 }
 
 .hp-sticker:nth-child(2) {
-  top: 35%;
-  right: 2%;
+  top: 34%;
+  left: 2%;
   animation-delay: 1s;
 }
 
 .hp-sticker:nth-child(3) {
-  bottom: 12%;
+  top: 60%;
   left: 2%;
   animation-delay: 2s;
 }
 
 .hp-sticker:nth-child(4) {
-  bottom: 8%;
-  right: 3%;
+  bottom: 5%;
+  left: 2%;
   animation-delay: 1.5s;
 }
 
+/* RIGHT SIDE - 3 CHARACTERS */
 .hp-sticker:nth-child(5) {
-  top: 7%;
-  right: 18%;
-  animation-delay: 2.5s;
+  top: 15%;
+  right: 2%;
+  animation-delay: 2s;
 }
 
 .hp-sticker:nth-child(6) {
-  bottom: 8%;
-  left: 22%;
+  top: 45%;
+  right: 2%;
   animation-delay: 0.5s;
 }
 
 .hp-sticker:nth-child(7) {
-  top: 65%;
-  right: 18%;
-  animation-delay: 3s;
+  bottom: 8%;
+  right: 2%;
+  animation-delay: 2.5s;
 }
+
+/* FLOATING ANIMATION */
+@keyframes hpFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+/* MOBILE SIZE */
+@media (max-width: 600px) {
+  .hp-sticker {
+    width: 48px;
+    opacity: 0.65;
+  }
+
+  .hp-sticker:nth-child(1),
+  .hp-sticker:nth-child(2),
+  .hp-sticker:nth-child(3),
+  .hp-sticker:nth-child(4) {
+    left: 1%;
+  }
+
+  .hp-sticker:nth-child(5),
+  .hp-sticker:nth-child(6),
+  .hp-sticker:nth-child(7) {
+    right: 1%;
+  }
+}
+
 
 @keyframes hpFloat {
   0%, 100% {
