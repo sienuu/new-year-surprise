@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Love 🖤</title>
+<title>For My Love ♡</title>
 
 <style>
 * {
@@ -21,6 +21,8 @@ body {
   overflow-x: hidden;
 }
 
+/* FIREWORK CANVAS */
+
 canvas {
   position: fixed;
   inset: 0;
@@ -35,11 +37,13 @@ canvas.fade-out {
   opacity: 0;
 }
 
+/* OPENING SCREEN */
+
 #intro {
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: radial-gradient(circle, #252525, #050505 75%);
+  background: radial-gradient(circle, #292929, #050505 75%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -64,8 +68,8 @@ canvas.fade-out {
 
 #intro p {
   color: #ccc;
-  font-size: 16px;
-  letter-spacing: 2px;
+  font-size: 14px;
+  letter-spacing: 3px;
   animation: blink 2s infinite;
 }
 
@@ -73,12 +77,14 @@ canvas.fade-out {
   50% { opacity: .35; }
 }
 
+/* MAIN CONTENT */
+
 main {
   position: relative;
   z-index: 2;
-  max-width: 1450px;
+  max-width: 1550px;
   margin: auto;
-  padding: 65px 25px;
+  padding: 65px 30px;
   text-align: center;
   opacity: 0;
   visibility: hidden;
@@ -90,12 +96,14 @@ main.show {
   visibility: visible;
 }
 
+/* HEADING */
+
 .heading {
-  margin-bottom: 55px;
+  margin-bottom: 65px;
 }
 
 .heading h1 {
-  font-size: clamp(30px, 5vw, 55px);
+  font-size: clamp(30px, 5vw, 58px);
   letter-spacing: 3px;
   color: white;
   text-shadow: 0 0 20px #aaa;
@@ -103,45 +111,51 @@ main.show {
 
 .heading p {
   color: #aaa;
-  margin-top: 15px;
+  margin-top: 18px;
   letter-spacing: 3px;
   font-size: 13px;
 }
 
-/* THREE COLUMN DESIGN */
+/* THREE COLUMN LAYOUT */
 
 .layout {
   display: grid;
-  grid-template-columns: 1fr 1.5fr 1fr;
-  align-items: center;
-  gap: 30px;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  align-items: start;
+  gap: 35px;
+  max-width: 1450px;
+  margin: auto;
 }
 
-/* PICTURE FRAMES */
+/* PICTURES */
 
 .photos {
   display: flex;
   flex-direction: column;
   gap: 25px;
+  width: 100%;
+  align-self: start;
 }
 
 .photo {
-  height: 245px;
+  height: 250px;
+  width: 100%;
   padding: 7px;
   border: 1px solid #aaa;
   background: #111;
-  box-shadow: 0 0 20px #ffffff18;
-  border-radius: 4px;
-  transition: transform .4s, box-shadow .4s;
+  box-shadow: 0 0 25px #ffffff20;
+  border-radius: 5px;
   overflow: hidden;
+  transition: transform .4s, box-shadow .4s;
 }
 
 .photo:hover {
-  transform: scale(1.04);
-  box-shadow: 0 0 30px #ffffff55;
+  transform: scale(1.035);
+  box-shadow: 0 0 35px #ffffff55;
 }
 
 .photo img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -149,130 +163,183 @@ main.show {
   border: 1px solid #444;
 }
 
-/* LOVE LETTER */
+/* MESSAGE BOX */
 
 .message {
-  padding: 40px 30px;
-  background: linear-gradient(145deg, #171717, #080808);
+  width: 100%;
+  padding: 45px 30px;
+  background: linear-gradient(145deg, #191919, #090909);
   border: 1px solid #555;
   border-radius: 5px;
   box-shadow: 0 0 35px #ffffff12;
 }
 
 .message .heart {
-  font-size: 30px;
-  margin-bottom: 20px;
+  font-size: 32px;
+  margin-bottom: 25px;
+  color: white;
 }
 
 .message h2 {
-  font-size: clamp(25px, 3vw, 38px);
+  font-size: clamp(25px, 3vw, 40px);
   color: white;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
   letter-spacing: 2px;
 }
 
 .message .line {
-  width: 70px;
+  width: 80px;
   height: 1px;
   background: white;
-  margin: 0 auto 25px;
+  margin: 0 auto 35px;
 }
 
 .message p {
   font-size: 16px;
   color: #ddd;
-  line-height: 2;
+  line-height: 2.1;
   white-space: pre-line;
+  text-align: center;
 }
 
 .signature {
-  margin-top: 30px;
+  margin-top: 35px;
   color: white;
-  font-size: 23px;
+  font-size: 24px;
   font-style: italic;
 }
 
 .footer {
-  margin-top: 60px;
+  margin-top: 65px;
   color: #888;
   font-size: 13px;
   letter-spacing: 3px;
 }
 
-/* MOBILE RESPONSIVE */
+/* RESPONSIVE DESIGN */
 
-@media(max-width: 850px) {
+@media(max-width: 900px) {
+
+  main {
+    padding: 45px 18px;
+  }
+
   .layout {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1.5fr 1fr;
     gap: 15px;
-  }
-
-  .message {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .photos {
-    flex-direction: column;
   }
 
   .photo {
     height: 180px;
   }
-}
-
-@media(max-width: 480px) {
-  main {
-    padding: 45px 12px;
-  }
-
-  .layout {
-    gap: 10px;
-  }
-
-  .photo {
-    height: 145px;
-    padding: 4px;
-  }
 
   .message {
-    padding: 28px 17px;
+    padding: 30px 18px;
   }
 
   .message p {
     font-size: 14px;
   }
+
 }
+
+@media(max-width: 600px) {
+
+  .layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .message {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 30px 20px;
+  }
+
+  .photos {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .photo {
+    height: 170px;
+  }
+
+  .heading {
+    margin-bottom: 40px;
+  }
+
+  .heading p {
+    line-height: 1.8;
+  }
+
+  .footer {
+    font-size: 11px;
+  }
+
+}
+
+@media(max-width: 380px) {
+
+  .photo {
+    height: 135px;
+  }
+
+  .message p {
+    font-size: 13px;
+  }
+
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- FIREWORKS -->
+
 <canvas id="fireworks"></canvas>
 
+<!-- OPENING SCREEN -->
+
 <div id="intro">
-  <h1>For My Love 🖤</h1>
+
+  <h1>For My Love ♡</h1>
+
   <p>A LITTLE SURPRISE AWAITS YOU...</p>
+
   <br><br>
+
   <p>✧ CLICK ANYWHERE TO BEGIN ✧</p>
+
 </div>
 
-<audio id="music" loop>
+<!-- BACKGROUND MUSIC -->
+
+<audio id="music" loop preload="auto">
   <source src="music.mp3" type="audio/mpeg">
 </audio>
+
+<!-- MAIN WEBSITE -->
 
 <main id="content">
 
   <div class="heading">
+
     <h1>HAPPY NEW YEAR, MY LOVE</h1>
-    <p>ANOTHER YEAR WITH YOU. ANOTHER BEAUTIFUL MEMORY.</p>
+
+    <p>
+      ANOTHER YEAR WITH YOU. ANOTHER BEAUTIFUL MEMORY.
+    </p>
+
   </div>
 
   <div class="layout">
 
-    <!-- LEFT: TWO PICTURES -->
+    <!-- LEFT PICTURES -->
 
     <div class="photos">
+
       <div class="photo">
         <img src="photo1.jpg" alt="Our first memory">
       </div>
@@ -280,9 +347,10 @@ main.show {
       <div class="photo">
         <img src="photo2.jpg" alt="Our second memory">
       </div>
+
     </div>
 
-    <!-- CENTER: YOUR MESSAGE -->
+    <!-- CENTER LOVE MESSAGE -->
 
     <div class="message">
 
@@ -322,9 +390,10 @@ I LOVE YOU SO MUCH, BABY. 🖤
 
     </div>
 
-    <!-- RIGHT: TWO PICTURES -->
+    <!-- RIGHT PICTURES -->
 
     <div class="photos">
+
       <div class="photo">
         <img src="photo3.jpg" alt="Our third memory">
       </div>
@@ -332,6 +401,7 @@ I LOVE YOU SO MUCH, BABY. 🖤
       <div class="photo">
         <img src="photo4.jpg" alt="Our fourth memory">
       </div>
+
     </div>
 
   </div>
@@ -344,36 +414,82 @@ I LOVE YOU SO MUCH, BABY. 🖤
 
 <script>
 
+/* SETUP */
+
 const intro = document.getElementById("intro");
 const music = document.getElementById("music");
 const content = document.getElementById("content");
+
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
 let started = false;
-let particles = [];
 let animationRunning = false;
-let fireworksTimer;
 
+let particles = [];
+let rockets = [];
+let sparkles = [];
+
+let fireworksTimer;
 let W, H;
 
+/* CANVAS SIZE */
+
 function resize() {
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = window.innerHeight;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  W = window.innerWidth;
+  H = window.innerHeight;
+
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
 }
 
 resize();
+
 window.addEventListener("resize", resize);
+
+/* SILVER AND WHITE COLORS */
 
 const colors = [
   "#ffffff",
   "#eeeeee",
-  "#cfcfcf",
-  "#aaaaaa",
-  "#f8f8f8"
+  "#c0c0c0",
+  "#d9d9d9",
+  "#fafafa",
+  "#999999",
+  "#e8e8e8"
 ];
 
-// CREATE FIREWORKS
+/* LAUNCH ROCKET */
+
+function launchRocket() {
+
+  rockets.push({
+
+    x: Math.random() * W,
+
+    y: H + 10,
+
+    targetY: H * (0.15 + Math.random() * 0.4),
+
+    speed: 7 + Math.random() * 3,
+
+    color: colors[
+      Math.floor(Math.random() * colors.length)
+    ],
+
+    trail: []
+
+  });
+
+}
+
+/* BEAUTIFUL FIREWORK EXPLOSIONS */
 
 function explode(x, y, flower = false) {
 
@@ -381,38 +497,116 @@ function explode(x, y, flower = false) {
     Math.floor(Math.random() * colors.length)
   ];
 
-  const total = flower ? 180 : 120;
+  /* FLOWER FIREWORKS */
 
-  for (let i = 0; i < total; i++) {
+  if (flower) {
 
-    let angle = Math.random() * Math.PI * 2;
+    for (let i = 0; i < 220; i++) {
 
-    let speed;
+      const angle = Math.random() * Math.PI * 2;
 
-    if (flower) {
-      let petals = 8;
-      let shape = Math.abs(
-        Math.cos(angle * petals / 2)
+      const petals = Math.abs(
+        Math.cos(angle * 4)
       );
 
-      speed = 1 + shape * 5;
-    } else {
-      speed = 1 + Math.random() * 5;
+      const speed = 1.5 + petals * 5;
+
+      particles.push({
+
+        x,
+        y,
+
+        vx: Math.cos(angle) * speed,
+
+        vy: Math.sin(angle) * speed,
+
+        life: 130 + Math.random() * 50,
+
+        color,
+
+        size: Math.random() * 2.5 + 1
+
+      });
+
     }
 
-    particles.push({
-      x: x,
-      y: y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      life: 120 + Math.random() * 40,
-      color: color,
-      size: Math.random() * 2.5 + 1
-    });
+  } else {
+
+    /* NORMAL FIREWORKS */
+
+    for (let i = 0; i < 170; i++) {
+
+      const angle = Math.random() * Math.PI * 2;
+
+      const speed = 2 + Math.random() * 5;
+
+      particles.push({
+
+        x,
+        y,
+
+        vx: Math.cos(angle) * speed,
+
+        vy: Math.sin(angle) * speed,
+
+        life: 110 + Math.random() * 60,
+
+        color,
+
+        size: Math.random() * 3 + 1
+
+      });
+
+    }
+
   }
+
+  /* OUTER RING */
+
+  for (let i = 0; i < 65; i++) {
+
+    const angle = i / 65 * Math.PI * 2;
+
+    particles.push({
+
+      x,
+      y,
+
+      vx: Math.cos(angle) * 6,
+
+      vy: Math.sin(angle) * 6,
+
+      life: 100,
+
+      color: "#ffffff",
+
+      size: 2
+
+    });
+
+  }
+
+  /* FLOATING GLITTER */
+
+  for (let i = 0; i < 45; i++) {
+
+    sparkles.push({
+
+      x: x + (Math.random() - .5) * 100,
+
+      y: y + (Math.random() - .5) * 100,
+
+      life: 80,
+
+      size: Math.random() * 3 + 1
+
+    });
+
+  }
+
 }
 
-// ANIMATE PARTICLES
+/* ANIMATE EVERYTHING */
 
 function animate() {
 
@@ -422,53 +616,157 @@ function animate() {
 
   ctx.clearRect(0, 0, W, H);
 
+  /* ROCKET TRAILS */
+
+  rockets.forEach((r, index) => {
+
+    r.trail.push({
+      x: r.x,
+      y: r.y
+    });
+
+    if (r.trail.length > 12) {
+      r.trail.shift();
+    }
+
+    r.y -= r.speed;
+
+    ctx.beginPath();
+
+    ctx.strokeStyle = r.color;
+
+    ctx.lineWidth = 2;
+
+    ctx.shadowBlur = 15;
+
+    ctx.shadowColor = r.color;
+
+    r.trail.forEach((point, i) => {
+
+      if (i === 0) {
+        ctx.moveTo(point.x, point.y);
+      } else {
+        ctx.lineTo(point.x, point.y);
+      }
+
+    });
+
+    ctx.stroke();
+
+    /* ROCKET EXPLOSION */
+
+    if (r.y <= r.targetY) {
+
+      explode(
+        r.x,
+        r.y,
+        Math.random() > .4
+      );
+
+      rockets.splice(index, 1);
+
+    }
+
+  });
+
+  /* PARTICLE MOVEMENT */
+
   particles = particles.filter(p => p.life > 0);
 
-  for (const p of particles) {
+  particles.forEach(p => {
 
-    ctx.globalAlpha = Math.max(0, p.life / 130);
+    ctx.globalAlpha = Math.max(0, p.life / 150);
 
     ctx.fillStyle = p.color;
+
     ctx.shadowBlur = 18;
+
     ctx.shadowColor = p.color;
 
     ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+    ctx.arc(
+      p.x,
+      p.y,
+      p.size,
+      0,
+      Math.PI * 2
+    );
+
     ctx.fill();
 
     p.x += p.vx;
+
     p.y += p.vy;
 
     p.vx *= .985;
+
     p.vy *= .985;
+
     p.vy += .025;
 
     p.life--;
-  }
+
+  });
+
+  /* FALLING SPARKLES */
+
+  sparkles = sparkles.filter(s => s.life > 0);
+
+  sparkles.forEach(s => {
+
+    ctx.globalAlpha = s.life / 80;
+
+    ctx.fillStyle = "#ffffff";
+
+    ctx.shadowBlur = 15;
+
+    ctx.shadowColor = "#ffffff";
+
+    ctx.beginPath();
+
+    ctx.arc(
+      s.x,
+      s.y,
+      s.size,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+
+    s.y -= .4;
+
+    s.life--;
+
+  });
 
   ctx.globalAlpha = 1;
+
   ctx.shadowBlur = 0;
+
 }
 
-// RANDOM FIREWORKS
+/* RANDOM FIREWORK SHOW */
 
 function randomFirework() {
 
   if (!animationRunning) return;
 
-  explode(
-    Math.random() * W,
-    Math.random() * H * .65 + 30,
-    Math.random() > .45
-  );
+  launchRocket();
+
+  if (Math.random() > .45) {
+    launchRocket();
+  }
 
   fireworksTimer = setTimeout(
     randomFirework,
-    300 + Math.random() * 450
+    250 + Math.random() * 400
   );
+
 }
 
-// START THE SURPRISE
+/* START THE SURPRISE */
 
 intro.addEventListener("click", () => {
 
@@ -476,36 +774,51 @@ intro.addEventListener("click", () => {
 
   started = true;
 
+  /* HIDE OPENING SCREEN */
+
   intro.classList.add("hidden");
 
-  // MUSIC STARTS
+  /* PLAY MUSIC */
 
   music.volume = 0;
-  music.play().catch(() => {});
+
+  music.play().catch(() => {
+
+    console.log("Music playback needs another tap.");
+
+  });
+
+  /* FADE IN MUSIC */
 
   let volume = 0;
 
   const volumeFade = setInterval(() => {
 
     volume += .025;
+
     music.volume = Math.min(volume, .65);
 
     if (volume >= .65) {
+
       clearInterval(volumeFade);
+
     }
 
   }, 100);
 
-  // FIREWORKS START
+  /* START FIREWORKS */
 
   animationRunning = true;
+
   animate();
 
-  // First beautiful explosions
+  /* INITIAL FIREWORK BURSTS */
 
   for (let i = 0; i < 14; i++) {
 
     setTimeout(() => {
+
+      if (!animationRunning) return;
 
       explode(
         Math.random() * W,
@@ -519,23 +832,33 @@ intro.addEventListener("click", () => {
 
   randomFirework();
 
-  // AFTER 9 SECONDS, FIREWORKS FADE
+  /* FIREWORK SHOW LASTS 9 SECONDS */
 
   setTimeout(() => {
 
-    canvas.classList.add("fade-out");
+    /* STOP LAUNCHING */
 
     animationRunning = false;
+
     clearTimeout(fireworksTimer);
 
-    // Stop fireworks after fading
+    /* FADE OUT FIREWORKS */
+
+    canvas.classList.add("fade-out");
+
+    /* CLEAR FIREWORKS AND SHOW LOVE MESSAGE */
 
     setTimeout(() => {
 
+      rockets = [];
+
       particles = [];
+
+      sparkles = [];
+
       ctx.clearRect(0, 0, W, H);
 
-      // LOVE LETTER AND PICTURES APPEAR
+      /* SHOW THE MAIN CONTENT */
 
       content.classList.add("show");
 
