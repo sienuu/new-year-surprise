@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, My Love ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080414;
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at center, #38134c, #100820 60%, #080414);
+  transition: opacity 1.5s ease, visibility 1.5s;
+}
+
+#intro h1 {
+  color: #ffd4ed;
+  font-size: clamp(30px, 7vw, 55px);
+  text-shadow: 0 0 25px #ff62bb;
+  margin-bottom: 25px;
+}
+
+#intro p {
+  color: #f8cce5;
+  font-size: 18px;
+  animation: pulse 1.8s infinite;
+}
+
+#intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes pulse {
+  50% { opacity: .45; }
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100vh;
+  padding: 65px 15px;
+  text-align: center;
+}
+
+h2 {
+  color: #ffb5dc;
+  font-size: clamp(32px, 7vw, 55px);
+  text-shadow: 0 0 20px #ff4aab;
+  opacity: 0;
+  animation: fade 3s forwards;
+  animation-delay: 1s;
+}
+
+.subtitle {
+  color: #f8c5e0;
+  margin-top: 15px;
+  font-size: 17px;
+  opacity: 0;
+  animation: fade 3s forwards;
+  animation-delay: 2.5s;
+}
+
+.memories {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 680px;
+  margin: 35px auto;
+  opacity: 0;
+  animation: fade 3s forwards;
+  animation-delay: 4s;
+}
+
+.photo {
+  height: 190px;
+  border: 2px solid #ff9bd1;
+  border-radius: 15px;
+  padding: 5px;
+  background: rgba(255, 160, 210, .12);
+  box-shadow: 0 0 18px #f35aaa88;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.message {
+  max-width: 720px;
+  margin: 35px auto;
+  padding: 28px 22px;
+  border: 1px solid #ed8cbd77;
+  border-radius: 20px;
+  background: rgba(30, 10, 40, .72);
+  box-shadow: 0 0 30px #ed65aa33;
+  opacity: 0;
+  animation: fade 4s forwards;
+  animation-delay: 6s;
+}
+
+.message h3 {
+  color: #ffadd7;
+  font-size: 27px;
+  margin-bottom: 22px;
+}
+
+.message p {
+  color: #ffe4f1;
+  line-height: 1.9;
+  font-size: 17px;
+  white-space: pre-line;
+}
+
+.signature {
+  color: #ffb3d9;
+  font-size: 22px;
+  margin-top: 25px;
+}
+
+.footer {
+  color: #e9b6d1;
+  margin: 30px 0;
+  opacity: 0;
+  animation: fade 3s forwards;
+  animation-delay: 9s;
+}
+
+@keyframes fade {
+  to { opacity: 1; }
+}
+
+@media(max-width: 450px) {
+  .photo { height: 145px; }
+  main { padding-top: 50px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div id="intro">
+  <h1>Hey, My Love ❤️</h1>
+  <p>I have a little surprise for you...</p>
+  <br>
+  <p>✨ Tap anywhere to begin ✨</p>
+</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<main>
+  <h2>Happy New Year, My Love! ❤️</h2>
+
+  <p class="subtitle">
+    Another year, another chapter, and still you. 🌹
+  </p>
+
+  <div class="memories">
+
+    <!-- LEFT SIDE: TWO PHOTOS -->
+    <div class="photo">
+      <img src="photo1.jpg" alt="Our memory 1">
+    </div>
+
+    <div class="photo">
+      <img src="photo2.jpg" alt="Our memory 2">
+    </div>
+
+    <!-- RIGHT SIDE: TWO PHOTOS -->
+    <div class="photo">
+      <img src="photo3.jpg" alt="Our memory 3">
+    </div>
+
+    <div class="photo">
+      <img src="photo4.jpg" alt="Our memory 4">
+    </div>
+
+  </div>
+
+  <div class="message">
+    <h3>To My Favorite Person 💗</h3>
+
+    <p>
+Happy New Year, baby! ❤️
+
+As we welcome another year, I just want to remind you how grateful I am to have you in my life.
+
+Thank you for being part of my happiness, for every smile, every laugh, every moment, and even for the little things that you do without realizing how much they mean to me.
+
+I know that we are not perfect, and we might face challenges along the way, but I hope we continue choosing each other no matter what happens.
+
+I wish this new year brings you more happiness, good health, success, and all the beautiful things your heart deserves.
+
+I want to create more memories with you, laugh with you, grow with you, and love you even more as the days go by.
+
+No matter how many years pass, I hope I still get to celebrate every New Year with you.
+
+Thank you for being my person.
+
+I love you so much, baby. ❤️
+    </p>
+
+    <div class="signature">
+      Forever yours, ❤️
+    </div>
+  </div>
+
+  <p class="footer">
+    Made with love, just for you. ✨🌹
+  </p>
+</main>
+
+<script>
+const intro = document.getElementById("intro");
+const music = document.getElementById("music");
+
+let started = false;
+
+intro.addEventListener("click", () => {
+  if (started) return;
+  started = true;
+
+  intro.classList.add("hidden");
+
+  // Start music after her first tap
+  music.volume = 0;
+  music.play().catch(() => {});
+
+  // Slowly increase music volume
+  let volume = 0;
+  const fadeMusic = setInterval(() => {
+    volume += 0.02;
+    music.volume = Math.min(volume, 0.65);
+
+    if (volume >= 0.65) {
+      clearInterval(fadeMusic);
+    }
+  }, 100);
+
+  // Start the fireworks!
+  launchFireworks();
+});
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let W, H;
+let particles = [];
+let running = false;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+const colors = [
+  "#ff69b4",
+  "#ffb6c1",
+  "#ffd700",
+  "#da70d6",
+  "#ffffff",
+  "#ff8c69",
+  "#c8a2ff"
+];
+
+function explode(x, y, flower = false) {
+  const color = colors[Math.floor(Math.random() * colors.length)];
+
+  if (flower) {
+    // Flower-shaped fireworks
+    const petals = 8;
+    const dots = 110;
+
+    for (let i = 0; i < dots; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const petal = Math.abs(Math.cos(petals * angle / 2));
+      const speed = (1.5 + Math.random() * 3.5) *
+                    (0.45 + petal * 0.8);
+
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color,
+        life: 100 + Math.random() * 30,
+        size: Math.random() * 3 + 1
+      });
+    }
+
+  } else {
+    // Normal colorful fireworks
+    for (let i = 0; i < 95; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 5 + 1;
+
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        color,
+        life: 90 + Math.random() * 40,
+        size: Math.random() * 3 + 1
+      });
+    }
+  }
+}
+
+function launchFireworks() {
+  if (running) return;
+  running = true;
+
+  function randomExplosion() {
+    if (!running) return;
+
+    const x = Math.random() * W;
+    const y = Math.random() * H * 0.65 + 30;
+
+    explode(x, y, Math.random() > 0.55);
+
+    setTimeout(randomExplosion, 450 + Math.random() * 650);
+  }
+
+  // Several fireworks at the beginning
+  for (let i = 0; i < 9; i++) {
+    setTimeout(() => {
+      explode(
+        Math.random() * W,
+        Math.random() * H * 0.6 + 30,
+        Math.random() > 0.5
+      );
+    }, i * 250);
+  }
+
+  randomExplosion();
+  animate();
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  ctx.clearRect(0, 0, W, H);
+
+  particles = particles.filter(p => p.life > 0);
+
+  for (const p of particles) {
+    ctx.globalAlpha = Math.max(0, p.life / 120);
+
+    ctx.fillStyle = p.color;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = p.color;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+
+    p.x += p.vx;
+    p.y += p.vy;
+
+    p.vx *= 0.985;
+    p.vy *= 0.985;
+    p.vy += 0.025;
+
+    p.life--;
+  }
+
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur = 0;
+}
+</script>
+
+</body>
+</html>
