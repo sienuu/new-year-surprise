@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HAPPY NEWYEAR, PUTS!</title>
+<title>For My Love ♡</title>
 
 <style>
 * {
@@ -16,831 +16,510 @@
 body {
   background: #050505;
   color: white;
-  font-family: Georgia, serif;
+  font-family: Georgia, "Times New Roman", serif;
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-/* FIREWORK CANVAS */
-
-canvas {
+#fireworks {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 5;
   pointer-events: none;
-  transition: opacity 3s ease;
+  opacity: 1;
+  transition: opacity 2s ease;
 }
-
-canvas.fade-out {
-  opacity: 0;
-}
-
-/* OPENING SCREEN */
 
 #intro {
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: radial-gradient(circle, #292929, #050505 75%);
+  background: #050505;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
   padding: 25px;
-  transition: opacity 2s, visibility 2s;
+  cursor: pointer;
+  transition: opacity 1.5s ease;
 }
 
-#intro.hidden {
-  opacity: 0;
-  visibility: hidden;
+.intro-content {
+  animation: float 3s ease-in-out infinite;
 }
 
-#intro h1 {
-  font-size: clamp(30px, 7vw, 55px);
-  color: white;
-  letter-spacing: 3px;
-  text-shadow: 0 0 25px white;
+.intro-content h1 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: normal;
+  letter-spacing: 5px;
   margin-bottom: 25px;
 }
 
-#intro p {
-  color: #ccc;
-  font-size: 14px;
-  letter-spacing: 3px;
-  animation: blink 2s infinite;
+.intro-content p {
+  font-size: 12px;
+  letter-spacing: 4px;
+  line-height: 2.5;
+  color: #aaa;
 }
 
-@keyframes blink {
-  50% { opacity: .35; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
 
-/* MAIN CONTENT */
-
-main {
+#main {
   position: relative;
   z-index: 2;
-  max-width: 1550px;
-  margin: auto;
-  padding: 65px 30px;
-  text-align: center;
+  min-height: 100vh;
+  padding: 65px 25px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 4s ease, visibility 4s;
+  transition: opacity 2s ease;
 }
 
-main.show {
+#main.show {
   opacity: 1;
   visibility: visible;
 }
 
-/* HEADING */
-
-.heading {
-  margin-bottom: 65px;
+.top-title {
+  text-align: center;
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  font-weight: normal;
+  letter-spacing: 5px;
+  margin-bottom: 55px;
 }
-
-.heading h1 {
-  font-size: clamp(30px, 5vw, 58px);
-  letter-spacing: 3px;
-  color: white;
-  text-shadow: 0 0 20px #aaa;
-}
-
-.heading p {
-  color: #aaa;
-  margin-top: 18px;
-  letter-spacing: 3px;
-  font-size: 13px;
-}
-
-/* THREE COLUMN LAYOUT */
 
 .layout {
+  max-width: 1250px;
+  margin: auto;
   display: grid;
   grid-template-columns: 1fr 1.6fr 1fr;
-  align-items: start;
   gap: 35px;
-  max-width: 1450px;
-  margin: auto;
+  align-items: start;
 }
 
-/* PICTURES */
-
-.photos {
+.photo-column {
   display: flex;
   flex-direction: column;
   gap: 25px;
-  width: 100%;
-  align-self: start;
 }
 
-.photo {
-  height: 250px;
+.photo-column img {
   width: 100%;
-  padding: 7px;
-  border: 1px solid #aaa;
-  background: #111;
-  box-shadow: 0 0 25px #ffffff20;
-  border-radius: 5px;
-  overflow: hidden;
-  transition: transform .4s, box-shadow .4s;
-}
-
-.photo:hover {
-  transform: scale(1.035);
-  box-shadow: 0 0 35px #ffffff55;
-}
-
-.photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
+  height: 260px;
   object-fit: cover;
   filter: grayscale(100%);
-  border: 1px solid #444;
+  border: 1px solid #555;
+  padding: 7px;
+  transition: filter 0.5s, transform 0.5s;
 }
 
-/* MESSAGE BOX */
+.photo-column img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.03);
+}
 
 .message {
-  width: 100%;
-  padding: 45px 30px;
-  background: linear-gradient(145deg, #191919, #090909);
-  border: 1px solid #555;
-  border-radius: 5px;
-  box-shadow: 0 0 35px #ffffff12;
+  border: 1px solid #777;
+  padding: 40px 30px;
+  text-align: center;
+  background: rgba(255,255,255,0.025);
 }
 
-.message .heart {
-  font-size: 32px;
+.message .small-title {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #aaa;
   margin-bottom: 25px;
-  color: white;
 }
 
 .message h2 {
-  font-size: clamp(25px, 3vw, 40px);
-  color: white;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-weight: normal;
   margin-bottom: 30px;
-  letter-spacing: 2px;
-}
-
-.message .line {
-  width: 80px;
-  height: 1px;
-  background: white;
-  margin: 0 auto 35px;
 }
 
 .message p {
   font-size: 16px;
+  line-height: 2;
   color: #ddd;
-  line-height: 2.1;
-  white-space: pre-line;
-  text-align: center;
+  margin-bottom: 20px;
 }
 
 .signature {
-  margin-top: 35px;
-  color: white;
-  font-size: 24px;
   font-style: italic;
+  font-size: 20px;
+  margin-top: 30px;
 }
 
-.footer {
+.bottom-note {
+  text-align: center;
   margin-top: 65px;
+  font-size: 11px;
+  letter-spacing: 4px;
   color: #888;
-  font-size: 13px;
-  letter-spacing: 3px;
 }
 
-/* RESPONSIVE DESIGN */
-
-@media(max-width: 900px) {
-
-  main {
+@media (max-width: 800px) {
+  #main {
     padding: 45px 18px;
   }
 
   .layout {
-    grid-template-columns: 1fr 1.5fr 1fr;
-    gap: 15px;
-  }
-
-  .photo {
-    height: 180px;
-  }
-
-  .message {
-    padding: 30px 18px;
-  }
-
-  .message p {
-    font-size: 14px;
-  }
-
-}
-
-@media(max-width: 600px) {
-
-  .layout {
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 18px;
   }
 
   .message {
     grid-column: 1 / -1;
     grid-row: 1;
-    padding: 30px 20px;
+    padding: 35px 22px;
   }
 
-  .photos {
-    flex-direction: column;
-    gap: 12px;
+  .photo-column img {
+    height: 190px;
   }
 
-  .photo {
-    height: 170px;
+  .top-title {
+    margin-bottom: 35px;
   }
-
-  .heading {
-    margin-bottom: 40px;
-  }
-
-  .heading p {
-    line-height: 1.8;
-  }
-
-  .footer {
-    font-size: 11px;
-  }
-
 }
 
-@media(max-width: 380px) {
-
-  .photo {
-    height: 135px;
+@media (max-width: 450px) {
+  .photo-column img {
+    height: 150px;
   }
 
   .message p {
-    font-size: 13px;
+    font-size: 14px;
   }
-
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- FIREWORKS -->
-
 <canvas id="fireworks"></canvas>
 
-<!-- OPENING SCREEN -->
-
+<!-- Opening screen -->
 <div id="intro">
-
-  <h1>HAPPY NEWYEAR, PUTS!</h1>
-
-  <p>A LITTLE SURPRISE AWAITS YOU...</p>
-
-  <br><br>
-
-  <p> CLICK ANYWHERE TO BEGIN </p>
-
+  <div class="intro-content">
+    <h1>For My Love ♡</h1>
+    <p>A LITTLE SURPRISE AWAITS YOU...</p>
+    <p>✧ CLICK ANYWHERE TO BEGIN ✧</p>
+  </div>
 </div>
 
-<!-- BACKGROUND MUSIC -->
+<!-- Main surprise -->
+<main id="main">
 
-<audio id="music" loop preload="auto">
-  <source src="music.mp3" type="audio/mpeg">
-</audio>
-
-<!-- MAIN WEBSITE -->
-
-<main id="content">
-
-  <div class="heading">
-
-    <h1>HAPPY NEW YEAR, PUTS!</h1>
-
-  </div>
+  <h1 class="top-title">HAPPY NEW YEAR, MY LOVE</h1>
 
   <div class="layout">
 
-    <!-- LEFT PICTURES -->
-
-    <div class="photos">
-
-      <div class="photo">
-        <img src="photo1.jpeg" alt="Our first memory">
-      </div>
-
-      <div class="photo">
-        <img src="photo2.jpeg" alt="Our second memory">
-      </div>
-
+    <!-- Left photos -->
+    <div class="photo-column">
+      <img src="photo1.jpeg" alt="Our memory 1">
+      <img src="photo2.jpeg" alt="Our memory 2">
     </div>
 
-    <!-- CENTER LOVE MESSAGE -->
+    <!-- Love letter -->
+    <section class="message">
+      <div class="small-title">A NEW YEAR, ANOTHER CHAPTER</div>
 
-    <div class="message">
-
-
-      <h2>HAPPY NEW YEAR, PUTS!</h2>
+      <h2>To My Favorite Person ♡</h2>
 
       <p>
-Helloo puts, It's me again HAHAHA, i just want to say Happy New year to you, but papahabain ko to HAHAHA, so ayon nga gusto kung magpasalamat even though na ilang araw lang tayo nakapag usap this year and nagkasama, it really means a lot to me, masaya pala mag long rides and explore things lalo na kapag kasama kita (ikaw yan e) yieee HAHAHA, maybe di mo nakita yung saya ko during that day, pero promise yun nayung pinakamasayang nangyari sa taon na ito sakin, ayoko nangang umuwi that time e HAHAHA, so ayon nanga before mag end ang taon na ito, there's a thing din na mga nagawa ko na subrang tagilid, I'm so sorry for that, and a biggest GOODLUCK TO YOU sa study mo and sa exam, I'm right here lang rooting for you, i know you can do it puts, i believed in you. And I hope you welcome this new year with a positive heart and a hopeful mind. May this year bring you new opportunities, genuine happiness, inner peace, and countless blessings. May you find more reasons to smile, more courage to pursue your dreams, and more strength to overcome whatever comes your way. You deserve a year filled with beautiful moments, genuine people, and happiness that comes from within. Always remember that every new year is another chance to grow, heal, and become a better version of yourself. Here's to a fresh start, brighter days, and a year full of beautiful possibilities. GOOD LUCK DIN SA MANILA PUTS HOPEFULLY A LOT OF OPPORTUNITIES ANG MAG OPEN SAYO, INGAT KA ALWAYS THERE. Again, Happy New Year, Puts!
+        As another year begins, I just want you to know
+        how grateful I am to have you in my life.
+      </p>
+
+      <p>
+        Thank you for being part of my happiest memories,
+        for making ordinary days feel special, and for
+        giving me so many reasons to smile.
+      </p>
+
+      <p>
+        I hope this new year brings you endless happiness,
+        beautiful opportunities, good health, and everything
+        your heart has been wishing for.
+      </p>
+
+      <p>
+        No matter what this year brings, I hope we continue
+        making memories, growing together, and choosing
+        each other through every season.
+      </p>
+
+      <p>
+        Here's to more laughter, more adventures, more
+        unforgettable moments, and more love.
       </p>
 
       <div class="signature">
-        Forever yours. 
+        Forever yours. ♡
       </div>
+    </section>
 
-    </div>
-
-    <!-- RIGHT PICTURES -->
-
-    <div class="photos">
-
-      <div class="photo">
-        <img src="photo3.jpeg" alt="Our third memory">
-      </div>
-
-      <div class="photo">
-        <img src="photo4.jpeg" alt="Our fourth memory">
-      </div>
-
+    <!-- Right photos -->
+    <div class="photo-column">
+      <img src="photo3.jpeg" alt="Our memory 3">
+      <img src="photo4.jpeg" alt="Our memory 4">
     </div>
 
   </div>
 
-  <div class="footer">
-    MADE WITH LOVE, JUST FOR YOU.
+  <div class="bottom-note">
+    WITH LOVE, ALWAYS AND FOREVER ♡
   </div>
 
 </main>
 
+<!-- Background music -->
+<audio id="music" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-
-/* SETUP */
-
-const intro = document.getElementById("intro");
-const music = document.getElementById("music");
-const content = document.getElementById("content");
-
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
+const intro = document.getElementById("intro");
+const main = document.getElementById("main");
+const music = document.getElementById("music");
+
+let width, height;
+let particles = [];
+let rockets = [];
 let started = false;
 let animationRunning = false;
 
-let particles = [];
-let rockets = [];
-let sparkles = [];
-
-let fireworksTimer;
-let W, H;
-
-/* CANVAS SIZE */
-
-function resize() {
-
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  W = window.innerWidth;
-  H = window.innerHeight;
-
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-}
-
-resize();
-
-window.addEventListener("resize", resize);
-
-/* SILVER AND WHITE COLORS */
-
 const colors = [
+  "#ff1744",
+  "#ff9100",
+  "#ffeb3b",
+  "#00e5ff",
+  "#2979ff",
+  "#e040fb",
+  "#00e676",
+  "#ff80ab",
   "#ffffff",
-  "#eeeeee",
-  "#c0c0c0",
-  "#d9d9d9",
-  "#fafafa",
-  "#999999",
-  "#e8e8e8"
+  "#ffd700",
+  "#ff4081",
+  "#7c4dff"
 ];
 
-/* LAUNCH ROCKET */
-
-function launchRocket() {
-
-  rockets.push({
-
-    x: Math.random() * W,
-
-    y: H + 10,
-
-    targetY: H * (0.15 + Math.random() * 0.4),
-
-    speed: 7 + Math.random() * 3,
-
-    color: colors[
-      Math.floor(Math.random() * colors.length)
-    ],
-
-    trail: []
-
-  });
-
+function resizeCanvas() {
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
 }
 
-/* BEAUTIFUL FIREWORK EXPLOSIONS */
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
 
-function explode(x, y, flower = false) {
-
-  const color = colors[
-    Math.floor(Math.random() * colors.length)
-  ];
-
-  /* FLOWER FIREWORKS */
-
-  if (flower) {
-
-    for (let i = 0; i < 220; i++) {
-
-      const angle = Math.random() * Math.PI * 2;
-
-      const petals = Math.abs(
-        Math.cos(angle * 4)
-      );
-
-      const speed = 1.5 + petals * 5;
-
-      particles.push({
-
-        x,
-        y,
-
-        vx: Math.cos(angle) * speed,
-
-        vy: Math.sin(angle) * speed,
-
-        life: 130 + Math.random() * 50,
-
-        color,
-
-        size: Math.random() * 2.5 + 1
-
-      });
-
-    }
-
-  } else {
-
-    /* NORMAL FIREWORKS */
-
-    for (let i = 0; i < 170; i++) {
-
-      const angle = Math.random() * Math.PI * 2;
-
-      const speed = 2 + Math.random() * 5;
-
-      particles.push({
-
-        x,
-        y,
-
-        vx: Math.cos(angle) * speed,
-
-        vy: Math.sin(angle) * speed,
-
-        life: 110 + Math.random() * 60,
-
-        color,
-
-        size: Math.random() * 3 + 1
-
-      });
-
-    }
-
-  }
-
-  /* OUTER RING */
-
-  for (let i = 0; i < 65; i++) {
-
-    const angle = i / 65 * Math.PI * 2;
-
-    particles.push({
-
-      x,
-      y,
-
-      vx: Math.cos(angle) * 6,
-
-      vy: Math.sin(angle) * 6,
-
-      life: 100,
-
-      color: "#ffffff",
-
-      size: 2
-
-    });
-
-  }
-
-  /* FLOATING GLITTER */
-
-  for (let i = 0; i < 45; i++) {
-
-    sparkles.push({
-
-      x: x + (Math.random() - .5) * 100,
-
-      y: y + (Math.random() - .5) * 100,
-
-      life: 80,
-
-      size: Math.random() * 3 + 1
-
-    });
-
-  }
-
+function randomColor() {
+  return colors[Math.floor(Math.random() * colors.length)];
 }
 
-/* ANIMATE EVERYTHING */
+class Particle {
+  constructor(x, y, color, angle, speed, size) {
+    this.x = x;
+    this.y = y;
+    this.color = color;
+    this.angle = angle;
+    this.speed = speed;
+    this.size = size;
+    this.life = 1;
+    this.decay = 0.008 + Math.random() * 0.012;
+    this.gravity = 0.035;
+  }
 
-function animate() {
+  update() {
+    this.x += Math.cos(this.angle) * this.speed;
+    this.y += Math.sin(this.angle) * this.speed;
+    this.speed *= 0.985;
+    this.y += this.gravity;
+    this.life -= this.decay;
+  }
 
-  if (!animationRunning) return;
+  draw() {
+    ctx.globalAlpha = Math.max(0, this.life);
+    ctx.fillStyle = this.color;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
 
-  requestAnimationFrame(animate);
+class Rocket {
+  constructor() {
+    this.x = Math.random() * width;
+    this.y = height;
+    this.targetY = height * (0.15 + Math.random() * 0.4);
+    this.speed = 5 + Math.random() * 3;
+    this.color = randomColor();
+    this.trail = [];
+  }
 
-  ctx.clearRect(0, 0, W, H);
+  update() {
+    this.trail.push({ x: this.x, y: this.y });
 
-  /* ROCKET TRAILS */
-
-  rockets.forEach((r, index) => {
-
-    r.trail.push({
-      x: r.x,
-      y: r.y
-    });
-
-    if (r.trail.length > 12) {
-      r.trail.shift();
+    if (this.trail.length > 8) {
+      this.trail.shift();
     }
 
-    r.y -= r.speed;
+    this.y -= this.speed;
 
+    if (this.y <= this.targetY) {
+      explode(this.x, this.y, this.color);
+      return true;
+    }
+
+    return false;
+  }
+
+  draw() {
+    ctx.strokeStyle = this.color;
+    ctx.lineWidth = 2;
     ctx.beginPath();
 
-    ctx.strokeStyle = r.color;
-
-    ctx.lineWidth = 2;
-
-    ctx.shadowBlur = 15;
-
-    ctx.shadowColor = r.color;
-
-    r.trail.forEach((point, i) => {
-
-      if (i === 0) {
+    this.trail.forEach((point, index) => {
+      if (index === 0) {
         ctx.moveTo(point.x, point.y);
       } else {
         ctx.lineTo(point.x, point.y);
       }
-
     });
 
     ctx.stroke();
 
-    /* ROCKET EXPLOSION */
-
-    if (r.y <= r.targetY) {
-
-      explode(
-        r.x,
-        r.y,
-        Math.random() > .4
-      );
-
-      rockets.splice(index, 1);
-
-    }
-
-  });
-
-  /* PARTICLE MOVEMENT */
-
-  particles = particles.filter(p => p.life > 0);
-
-  particles.forEach(p => {
-
-    ctx.globalAlpha = Math.max(0, p.life / 150);
-
-    ctx.fillStyle = p.color;
-
-    ctx.shadowBlur = 18;
-
-    ctx.shadowColor = p.color;
-
+    ctx.fillStyle = "#fff";
     ctx.beginPath();
-
-    ctx.arc(
-      p.x,
-      p.y,
-      p.size,
-      0,
-      Math.PI * 2
-    );
-
+    ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
     ctx.fill();
-
-    p.x += p.vx;
-
-    p.y += p.vy;
-
-    p.vx *= .985;
-
-    p.vy *= .985;
-
-    p.vy += .025;
-
-    p.life--;
-
-  });
-
-  /* FALLING SPARKLES */
-
-  sparkles = sparkles.filter(s => s.life > 0);
-
-  sparkles.forEach(s => {
-
-    ctx.globalAlpha = s.life / 80;
-
-    ctx.fillStyle = "#ffffff";
-
-    ctx.shadowBlur = 15;
-
-    ctx.shadowColor = "#ffffff";
-
-    ctx.beginPath();
-
-    ctx.arc(
-      s.x,
-      s.y,
-      s.size,
-      0,
-      Math.PI * 2
-    );
-
-    ctx.fill();
-
-    s.y -= .4;
-
-    s.life--;
-
-  });
-
-  ctx.globalAlpha = 1;
-
-  ctx.shadowBlur = 0;
-
+  }
 }
 
-/* RANDOM FIREWORK SHOW */
+function explode(x, y, color) {
+  const count = 90 + Math.floor(Math.random() * 50);
 
-function randomFirework() {
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count;
+    const speed = 1.5 + Math.random() * 5;
 
+    particles.push(
+      new Particle(
+        x,
+        y,
+        Math.random() > 0.35 ? color : randomColor(),
+        angle,
+        speed,
+        1.5 + Math.random() * 2
+      )
+    );
+  }
+
+  // Extra colorful outer ring
+  for (let i = 0; i < 45; i++) {
+    const angle = (Math.PI * 2 * i) / 45;
+
+    particles.push(
+      new Particle(
+        x,
+        y,
+        randomColor(),
+        angle,
+        4 + Math.random() * 2,
+        2
+      )
+    );
+  }
+}
+
+function animate() {
   if (!animationRunning) return;
 
-  launchRocket();
+  ctx.fillStyle = "rgba(5, 5, 5, 0.18)";
+  ctx.fillRect(0, 0, width, height);
 
-  if (Math.random() > .45) {
-    launchRocket();
-  }
-
-  fireworksTimer = setTimeout(
-    randomFirework,
-    250 + Math.random() * 400
-  );
-
-}
-
-/* START THE SURPRISE */
-
-intro.addEventListener("click", () => {
-
-  if (started) return;
-
-  started = true;
-
-  /* HIDE OPENING SCREEN */
-
-  intro.classList.add("hidden");
-
-  /* PLAY MUSIC */
-
-  music.volume = 0;
-
-  music.play().catch(() => {
-
-    console.log("Music playback needs another tap.");
-
+  rockets = rockets.filter(rocket => {
+    rocket.draw();
+    return !rocket.update();
   });
 
-  /* FADE IN MUSIC */
+  particles = particles.filter(particle => {
+    particle.update();
+    particle.draw();
+    return particle.life > 0;
+  });
 
-  let volume = 0;
+  requestAnimationFrame(animate);
+}
 
-  const volumeFade = setInterval(() => {
+// Start everything after her first click
+intro.addEventListener("click", () => {
+  if (started) return;
+  started = true;
 
-    volume += .025;
+  intro.style.opacity = "0";
+  setTimeout(() => {
+    intro.style.display = "none";
+  }, 1500);
 
-    music.volume = Math.min(volume, .65);
+  // Music starts after the click, as browsers require user interaction
+  music.volume = 0;
+  music.play().then(() => {
+    let volume = 0;
 
-    if (volume >= .65) {
+    const fadeMusic = setInterval(() => {
+      volume += 0.025;
+      music.volume = Math.min(volume, 0.65);
 
-      clearInterval(volumeFade);
-
-    }
-
-  }, 100);
-
-  /* START FIREWORKS */
+      if (volume >= 0.65) {
+        clearInterval(fadeMusic);
+      }
+    }, 150);
+  }).catch(error => {
+    console.log("Music could not start:", error);
+  });
 
   animationRunning = true;
-
   animate();
 
-  /* INITIAL FIREWORK BURSTS */
-
-  for (let i = 0; i < 14; i++) {
-
+  // First fireworks
+  for (let i = 0; i < 5; i++) {
     setTimeout(() => {
-
-      if (!animationRunning) return;
-
       explode(
-        Math.random() * W,
-        Math.random() * H * .6 + 30,
-        i % 2 === 0
+        Math.random() * width,
+        height * (0.15 + Math.random() * 0.45),
+        randomColor()
       );
-
-    }, i * 300);
-
+    }, i * 350);
   }
 
-  randomFirework();
+  // Launch more rockets
+  const rocketInterval = setInterval(() => {
+    rockets.push(new Rocket());
+  }, 350);
 
-  /* FIREWORK SHOW LASTS 9 SECONDS */
-
+  // Fireworks show lasts around 9 seconds
   setTimeout(() => {
+    clearInterval(rocketInterval);
 
-    /* STOP LAUNCHING */
-
-    animationRunning = false;
-
-    clearTimeout(fireworksTimer);
-
-    /* FADE OUT FIREWORKS */
-
-    canvas.classList.add("fade-out");
-
-    /* CLEAR FIREWORKS AND SHOW LOVE MESSAGE */
+    canvas.style.opacity = "0";
 
     setTimeout(() => {
-
-      rockets = [];
-
-      particles = [];
-
-      sparkles = [];
-
-      ctx.clearRect(0, 0, W, H);
-
-      /* SHOW THE MAIN CONTENT */
-
-      content.classList.add("show");
-
-    }, 3000);
+      animationRunning = false;
+      main.classList.add("show");
+    }, 1200);
 
   }, 9000);
-
 });
-
 </script>
 
 </body>
