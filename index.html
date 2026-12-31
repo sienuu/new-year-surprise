@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For PUTS! </title>
+<title>For PUTS! ♡</title>
 
 <style>
 * {
@@ -21,7 +21,7 @@ body {
   overflow-x: hidden;
 }
 
-/* HARRY POTTER BACKGROUND STICKERS */
+/* FIVE HARRY POTTER STICKERS ON OUTER EDGES */
 .hp-stickers {
   position: fixed;
   inset: 0;
@@ -42,44 +42,32 @@ body {
   animation: hpFloat 5s ease-in-out infinite;
 }
 
-/* LEFT SIDE - 4 CHARACTERS */
+/* LEFT SIDE */
 .hp-sticker:nth-child(1) {
-  top: 10%;
+  top: 35%;
   left: 8px;
 }
 
 .hp-sticker:nth-child(2) {
-  top: 35%;
-  left: 8px;
-  animation-delay: 1s;
-}
-
-.hp-sticker:nth-child(3) {
   top: 60%;
   left: 8px;
   animation-delay: 2s;
 }
 
-.hp-sticker:nth-child(4) {
+.hp-sticker:nth-child(3) {
   bottom: 6%;
   left: 8px;
   animation-delay: 1.5s;
 }
 
-/* RIGHT SIDE - 3 CHARACTERS */
-.hp-sticker:nth-child(5) {
-  top: 12%;
-  right: 8px;
-  animation-delay: 2s;
-}
-
-.hp-sticker:nth-child(6) {
+/* RIGHT SIDE */
+.hp-sticker:nth-child(4) {
   top: 43%;
   right: 8px;
   animation-delay: 0.5s;
 }
 
-.hp-sticker:nth-child(7) {
+.hp-sticker:nth-child(5) {
   bottom: 8%;
   right: 8px;
   animation-delay: 2.5s;
@@ -89,7 +77,6 @@ body {
   0%, 100% {
     transform: translateY(0) rotate(-4deg);
   }
-
   50% {
     transform: translateY(-10px) rotate(4deg);
   }
@@ -119,7 +106,7 @@ body {
   font-weight: normal;
   letter-spacing: 5px;
   margin-bottom: 25px;
-  color: #000000;
+  color: #ffffff;
   text-shadow: 0 3px 15px rgba(30, 100, 160, 0.3);
 }
 
@@ -134,7 +121,6 @@ body {
   0%, 100% {
     transform: translateY(0);
   }
-
   50% {
     transform: translateY(-12px);
   }
@@ -200,7 +186,6 @@ body {
   width: 100%;
   height: 260px;
   object-fit: cover;
-  filter: none;
   border: 3px solid #78c8f5;
   padding: 7px;
   background: #fff;
@@ -222,22 +207,57 @@ body {
   border-radius: 12px;
   padding: 40px 30px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 8px 30px rgba(75, 155, 205, 0.15);
 }
 
-.message .small-title {
+/* CHAPTER HEADING WITH HERMIONE AND HARRY */
+.chapter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   font-size: 11px;
-  letter-spacing: 5px;
+  letter-spacing: 4px;
   color: #6aaed6;
   margin-bottom: 25px;
+  white-space: nowrap;
 }
 
-.message h2 {
-  font-size: clamp(1.8rem, 4vw, 2.7rem);
-  font-weight: normal;
-  margin-bottom: 30px;
-  color: #287db5;
+.chapter-character {
+  width: 48px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 5px rgba(60, 130, 180, 0.2));
+}
+
+/* HERMIONE ON LEFT */
+.hermione {
+  animation: hermioneFloat 2.5s ease-in-out infinite;
+}
+
+/* HARRY ON RIGHT */
+.harry {
+  animation: harryFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes hermioneFloat {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-7px) translateY(-5px);
+  }
+}
+
+@keyframes harryFloat {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(7px) translateY(-5px);
+  }
 }
 
 .message p {
@@ -286,6 +306,17 @@ body {
   .hp-sticker {
     width: 45px;
   }
+
+  .chapter-heading {
+    gap: 6px;
+    letter-spacing: 2px;
+    font-size: 9px;
+  }
+
+  .chapter-character {
+    width: 38px;
+    height: 45px;
+  }
 }
 
 /* MOBILE */
@@ -326,15 +357,24 @@ body {
 
   .hp-sticker:nth-child(1),
   .hp-sticker:nth-child(2),
-  .hp-sticker:nth-child(3),
-  .hp-sticker:nth-child(4) {
+  .hp-sticker:nth-child(3) {
     left: 3px;
   }
 
-  .hp-sticker:nth-child(5),
-  .hp-sticker:nth-child(6),
-  .hp-sticker:nth-child(7) {
+  .hp-sticker:nth-child(4),
+  .hp-sticker:nth-child(5) {
     right: 3px;
+  }
+
+  .chapter-heading {
+    gap: 5px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .chapter-character {
+    width: 35px;
+    height: 42px;
   }
 }
 </style>
@@ -342,17 +382,15 @@ body {
 
 <body>
 
-<!-- HARRY POTTER STICKERS -->
+<!-- FIVE OUTER HARRY POTTER CHARACTERS -->
 <div class="hp-stickers">
 
   <!-- LEFT SIDE -->
-  <img class="hp-sticker" src="harry.png" alt="Harry Potter">
   <img class="hp-sticker" src="ron.png" alt="Ron">
   <img class="hp-sticker" src="dobby.png" alt="Dobby">
   <img class="hp-sticker" src="hagrid.png" alt="Hagrid">
 
   <!-- RIGHT SIDE -->
-  <img class="hp-sticker" src="hermione.png" alt="Hermione">
   <img class="hp-sticker" src="snape.png" alt="Snape">
   <img class="hp-sticker" src="draco.png" alt="Draco">
 
@@ -383,10 +421,26 @@ body {
       <img src="photo2.jpeg" alt="Our memory 2">
     </div>
 
-    <!-- LOVE LETTER -->
+    <!-- MIDDLE LOVE LETTER -->
     <section class="message">
-      <div class="small-title">
-        A NEW YEAR, ANOTHER CHAPTER
+
+      <!-- HERMIONE LEFT AND HARRY RIGHT -->
+      <div class="chapter-heading">
+
+        <img
+          src="hermione.png"
+          alt="Hermione"
+          class="chapter-character hermione"
+        >
+
+        <span>A NEW YEAR, ANOTHER CHAPTER</span>
+
+        <img
+          src="harry.png"
+          alt="Harry Potter"
+          class="chapter-character harry"
+        >
+
       </div>
 
       <p>
@@ -396,6 +450,7 @@ body {
       <div class="signature">
         Forever yours. ♡
       </div>
+
     </section>
 
     <!-- RIGHT PHOTOS -->
@@ -407,14 +462,14 @@ body {
   </div>
 
   <div class="bottom-note">
-    WITH LOVE, ALWAYS AND FOREVER 
+    WITH LOVE, ALWAYS AND FOREVER ♡
   </div>
 
 </main>
 
 <!-- BACKGROUND MUSIC -->
 <audio id="music" loop preload="auto">
-  <source src="The 1975 - About You (Official).mp3" type="audio/mpeg">
+  <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
@@ -593,7 +648,7 @@ function animate() {
   requestAnimationFrame(animate);
 }
 
-/* START THE SURPRISE */
+/* START SURPRISE */
 intro.addEventListener("click", () => {
   if (started) return;
 
@@ -642,7 +697,7 @@ intro.addEventListener("click", () => {
     rockets.push(new Rocket());
   }, 350);
 
-  /* SHOW MAIN CONTENT AFTER 9 SECONDS */
+  /* SHOW WEBSITE AFTER 9 SECONDS */
   setTimeout(() => {
     clearInterval(rocketInterval);
 
