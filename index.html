@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For PUTS!</title>
+<title>For PUTS! ♡</title>
 
 <style>
 * {
@@ -21,6 +21,7 @@ body {
   overflow-x: hidden;
 }
 
+/* FIREWORKS */
 #fireworks {
   position: fixed;
   inset: 0;
@@ -32,6 +33,79 @@ body {
   transition: opacity 2s ease;
 }
 
+/* HARRY POTTER BACKGROUND STICKERS */
+.hp-stickers {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hp-sticker {
+  position: absolute;
+  width: 95px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.85;
+  filter: drop-shadow(0 5px 8px rgba(60, 130, 180, 0.2));
+  animation: hpFloat 5s ease-in-out infinite;
+}
+
+.hp-sticker:nth-child(1) {
+  top: 12%;
+  left: 2%;
+}
+
+.hp-sticker:nth-child(2) {
+  top: 35%;
+  right: 2%;
+  animation-delay: 1s;
+}
+
+.hp-sticker:nth-child(3) {
+  bottom: 12%;
+  left: 2%;
+  animation-delay: 2s;
+}
+
+.hp-sticker:nth-child(4) {
+  bottom: 8%;
+  right: 3%;
+  animation-delay: 1.5s;
+}
+
+.hp-sticker:nth-child(5) {
+  top: 7%;
+  right: 18%;
+  animation-delay: 2.5s;
+}
+
+.hp-sticker:nth-child(6) {
+  bottom: 8%;
+  left: 22%;
+  animation-delay: 0.5s;
+}
+
+.hp-sticker:nth-child(7) {
+  top: 65%;
+  right: 18%;
+  animation-delay: 3s;
+}
+
+@keyframes hpFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+/* OPENING SCREEN */
 #intro {
   position: fixed;
   inset: 0;
@@ -55,7 +129,7 @@ body {
   font-weight: normal;
   letter-spacing: 5px;
   margin-bottom: 25px;
-  color: #000000;
+  color: #ffffff;
   text-shadow: 0 3px 15px rgba(30, 100, 160, 0.3);
 }
 
@@ -70,11 +144,13 @@ body {
   0%, 100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(-12px);
   }
 }
 
+/* MAIN CONTENT */
 #main {
   position: relative;
   z-index: 2;
@@ -100,6 +176,7 @@ body {
   text-shadow: 0 2px 8px rgba(100, 180, 230, 0.2);
 }
 
+/* PHOTO AND LETTER LAYOUT */
 .layout {
   max-width: 1250px;
   margin: auto;
@@ -122,7 +199,7 @@ body {
   filter: none;
   border: 3px solid #78c8f5;
   padding: 7px;
-  background: #ffffff;
+  background: #fff;
   box-shadow: 0 5px 18px rgba(60, 145, 200, 0.25);
   border-radius: 8px;
   transition: transform 0.5s, box-shadow 0.5s;
@@ -133,12 +210,13 @@ body {
   box-shadow: 0 8px 25px rgba(60, 145, 200, 0.4);
 }
 
+/* LOVE LETTER */
 .message {
   border: 2px solid #a8dcfa;
   border-radius: 12px;
   padding: 40px 30px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 8px 30px rgba(75, 155, 205, 0.15);
 }
 
@@ -178,6 +256,7 @@ body {
   color: #438bb8;
 }
 
+/* TABLET */
 @media (max-width: 800px) {
   #main {
     padding: 45px 18px;
@@ -203,6 +282,7 @@ body {
   }
 }
 
+/* PHONE */
 @media (max-width: 450px) {
   .photo-column img {
     height: 150px;
@@ -211,15 +291,32 @@ body {
   .message p {
     font-size: 14px;
   }
+
+  .hp-sticker {
+    width: 55px;
+    opacity: 0.55;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HARRY POTTER CHARACTER STICKERS -->
+<div class="hp-stickers">
+  <img class="hp-sticker" src="harry.png" alt="Harry Potter">
+  <img class="hp-sticker" src="hermione.png" alt="Hermione">
+  <img class="hp-sticker" src="ron.png" alt="Ron">
+  <img class="hp-sticker" src="dobby.png" alt="Dobby">
+  <img class="hp-sticker" src="snape.png" alt="Snape">
+  <img class="hp-sticker" src="draco.png" alt="Draco">
+  <img class="hp-sticker" src="hagrid.png" alt="Hagrid">
+</div>
+
+<!-- FIREWORKS CANVAS -->
 <canvas id="fireworks"></canvas>
 
-<!-- Opening screen -->
+<!-- OPENING SCREEN -->
 <div id="intro">
   <div class="intro-content">
     <h1>HELLO PUTS, HAPPY NEW YEAR!</h1>
@@ -228,22 +325,21 @@ body {
   </div>
 </div>
 
-<!-- Main surprise -->
+<!-- MAIN WEBSITE -->
 <main id="main">
 
   <h1 class="top-title">HAPPY NEW YEAR, PUTS!</h1>
 
   <div class="layout">
 
-    <!-- Left photos -->
+    <!-- LEFT PHOTOS -->
     <div class="photo-column">
       <img src="photo1.jpeg" alt="Our memory 1">
       <img src="photo2.jpeg" alt="Our memory 2">
     </div>
 
-    <!-- Love letter -->
+    <!-- LOVE LETTER -->
     <section class="message">
-
       <div class="small-title">
         A NEW YEAR, ANOTHER CHAPTER
       </div>
@@ -255,10 +351,9 @@ body {
       <div class="signature">
         Forever yours. ♡
       </div>
-
     </section>
 
-    <!-- Right photos -->
+    <!-- RIGHT PHOTOS -->
     <div class="photo-column">
       <img src="photo3.jpeg" alt="Our memory 3">
       <img src="photo4.jpeg" alt="Our memory 4">
@@ -267,14 +362,14 @@ body {
   </div>
 
   <div class="bottom-note">
-    WITH LOVE, ALWAYS AND FOREVER 
+    WITH LOVE, ALWAYS AND FOREVER ♡
   </div>
 
 </main>
 
-<!-- Background music -->
+<!-- BACKGROUND MUSIC -->
 <audio id="music" loop preload="auto">
-  <source src="The 1975 - About You (Official).mp3" type="audio/mpeg">
+  <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
@@ -360,10 +455,7 @@ class Rocket {
   }
 
   update() {
-    this.trail.push({
-      x: this.x,
-      y: this.y
-    });
+    this.trail.push({ x: this.x, y: this.y });
 
     if (this.trail.length > 8) {
       this.trail.shift();
@@ -405,7 +497,7 @@ function explode(x, y, color) {
   const count = 90 + Math.floor(Math.random() * 50);
 
   for (let i = 0; i < count; i++) {
-    const angle = (Math.PI * 2 * i) / count;
+    const angle = Math.PI * 2 * i / count;
     const speed = 1.5 + Math.random() * 5;
 
     particles.push(
@@ -420,9 +512,8 @@ function explode(x, y, color) {
     );
   }
 
-  // Extra colorful outer ring
   for (let i = 0; i < 45; i++) {
-    const angle = (Math.PI * 2 * i) / 45;
+    const angle = Math.PI * 2 * i / 45;
 
     particles.push(
       new Particle(
@@ -457,9 +548,10 @@ function animate() {
   requestAnimationFrame(animate);
 }
 
-// Start everything after her first click
+/* START SURPRISE ON FIRST CLICK */
 intro.addEventListener("click", () => {
   if (started) return;
+
   started = true;
 
   intro.style.opacity = "0";
@@ -468,7 +560,7 @@ intro.addEventListener("click", () => {
     intro.style.display = "none";
   }, 1500);
 
-  // Start music after her click
+  // Start music with a gradual fade-in
   music.volume = 0;
 
   music.play().then(() => {
@@ -491,7 +583,6 @@ intro.addEventListener("click", () => {
   animationRunning = true;
   animate();
 
-  // First fireworks
   for (let i = 0; i < 5; i++) {
     setTimeout(() => {
       explode(
@@ -502,12 +593,11 @@ intro.addEventListener("click", () => {
     }, i * 350);
   }
 
-  // Launch more rockets
   const rocketInterval = setInterval(() => {
     rockets.push(new Rocket());
   }, 350);
 
-  // Fireworks show lasts around 9 seconds
+  // Show the main website after fireworks
   setTimeout(() => {
     clearInterval(rocketInterval);
 
@@ -519,6 +609,7 @@ intro.addEventListener("click", () => {
     }, 1200);
 
   }, 9000);
+
 });
 </script>
 
